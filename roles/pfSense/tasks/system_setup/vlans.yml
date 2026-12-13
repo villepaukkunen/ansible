@@ -37,3 +37,19 @@
     vlan_id: 6
     descr: IoT Devices
     state: present
+
+- name: system setup | vlans | configure WAN vlan
+  tags: system,system-setup,vlans
+  pfsensible.core.pfsense_vlan:
+    interface: re0
+    vlan_id: 4092
+    descr: WAN
+    state: present
+
+- name: system setup | vlans | configure WAN2 vlan
+  tags: system,system-setup,vlans
+  pfsensible.core.pfsense_vlan:
+    interface: re0
+    vlan_id: 4093
+    descr: WAN2
+    state: present
