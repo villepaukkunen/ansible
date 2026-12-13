@@ -1,0 +1,14 @@
+- name: system setup | gateway-groups | configure WANGW_FAILOVER gateway group
+  tags: system,system-setup,gateway-groups
+  pfsensible.core.pfsense_gateway_group:
+    name: WANGW_FAILOVER
+    members:
+      - gateway: WAN_DHCP
+        tier: 1
+        virtualip: address
+      - gateway: WAN2GW
+        tier: 2
+        virtualip: address
+    trigger: downlosslatency
+    descr: WAN Failover Group
+    state: present
