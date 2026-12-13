@@ -1,4 +1,4 @@
-- name: system setup | gateway-groups | configure WANGW_FAILOVER gateway group
+- name: system setup | gateway groups | configure WANGW_FAILOVER gateway group
   tags: system,system-setup,gateway-groups
   pfsensible.core.pfsense_gateway_group:
     name: WANGW_FAILOVER

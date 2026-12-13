@@ -1,4 +1,4 @@
-- name: system setup | default-gateway | configure ipv4 default gateway
+- name: system setup | default gateway | configure ipv4 default gateway
   tags: system,system-setup,default-gateway
   pfsensible.core.pfsense_default_gateway:
     ipprotocol: inet
