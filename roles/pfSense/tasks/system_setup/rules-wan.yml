@@ -8,5 +8,5 @@
     protocol: udp
     source: any
     destination: (self)
-    destination_port: 51820
+    destination_port: 51821
     name: Wireguard
