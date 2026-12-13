@@ -1,0 +1,21 @@
+- name: system setup | gateways | configure WAN_DHCP gateway
+  tags: system,system-setup,gateways
+  pfsensible.core.pfsense_gateway:
+    interface: WAN
+    ipprotocol: inet
+    name: WAN_DHCP
+    gateway: dynamic
+    monitor: 8.8.8.8
+    descr: Interface WAN_DHCP Gateway
+    state: present
+
+- name: system setup | gateways | configure WAN2GW gateway
+  tags: system,system-setup,gateways
+  pfsensible.core.pfsense_gateway:
+    interface: WAN2
+    ipprotocol: inet
+    name: WAN2GW
+    gateway: 192.168.110.1
+    monitor: 8.8.4.4
+    descr: Interface WAN2GW Gateway
+    state: present
