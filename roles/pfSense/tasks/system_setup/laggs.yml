@@ -1,0 +1,11 @@
+- name: system setup | lagg interfaces | configure LAGG0 interface
+  tags: system,system-setup,laggs
+  pfsensible.core.pfsense_lagg:
+    laggif: lagg0
+    members:
+      - igc0
+      - re1
+    proto: lacp
+    lacptimeout: slow
+    lagghash: l2,l3,l4
+    state: present

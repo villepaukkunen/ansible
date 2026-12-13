@@ -8,6 +8,7 @@
 
     ## system setup
     - import_tasks: system_setup/setup.yml
+    - import_tasks: system_setup/laggs.yml
     - import_tasks: system_setup/vlans.yml
     - import_tasks: system_setup/interfaces.yml
     - import_tasks: system_setup/gateways.yml
