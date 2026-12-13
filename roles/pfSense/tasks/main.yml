@@ -12,6 +12,7 @@
     - import_tasks: system_setup/interfaces.yml
     - import_tasks: system_setup/gateways.yml
     - import_tasks: system_setup/gateway-groups.yml
+    - import_tasks: system_setup/default-gateway.yml
     - import_tasks: system_setup/dhcp.yml
     - import_tasks: system_setup/dns-resolver.yml
     - import_tasks: system_setup/aliases.yml
