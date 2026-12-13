@@ -23,6 +23,20 @@
     name: Allow Ville-S10 to any
     after: Allow Ville-T470s to any
 
+- name: system setup | rules | WG0 | Allow WG0 to HAProxy
+  tags: system,system-setup,rules,rules-wg0
+  pfsensible.core.pfsense_rule:
+    action: pass
+    disabled: false
+    interface: WG0
+    ipprotocol: inet
+    protocol: tcp/udp
+    source: NET:WG0
+    destination: HAProxy
+    destination_port: 443
+    name: Allow WG0 to HAProxy
+    after: Allow Ville-S10 to any
+
 - name: system setup | rules | WG0 | Deny WG0 to pfSenseAdmin
   tags: system,system-setup,rules,rules-wg0
   pfsensible.core.pfsense_rule:
@@ -35,7 +49,7 @@
     destination: (self)
     destination_port: pfSenseAdmin
     name: Deny WG0 to pfSenseAdmin
-    after: Allow Ville-S10 to any
+    after: Allow WG0 to HAProxy
 
 - name: system setup | rules | WG0 | Allow traffic inside WG0
   tags: system,system-setup,rules,rules-wg0
@@ -89,20 +103,6 @@
     name: Allow WG0 to Hellevi
     after: Allow WG0 to IOT
 
-- name: system setup | rules | WG0 | Allow WG0 to HAProxy
-  tags: system,system-setup,rules,rules-wg0
-  pfsensible.core.pfsense_rule:
-    action: pass
-    disabled: false
-    interface: WG0
-    ipprotocol: inet
-    protocol: tcp/udp
-    source: NET:WG0
-    destination: HAProxy
-    destination_port: 443
-    name: Allow WG0 to HAProxy
-    after: Allow WG0 to Hellevi
-
 - name: system setup | rules | WG0 | Allow WG0 to NAS
   tags: system,system-setup,rules,rules-wg0
   pfsensible.core.pfsense_rule:
@@ -115,7 +115,7 @@
     destination: m73server1
     destination_port: 22
     name: Allow WG0 to NAS
-    after: Allow WG0 to HAProxy
+    after: Allow WG0 to Hellevi
 
 - name: system setup | rules | WG0 | Allow WG0 to services
   tags: system,system-setup,rules,rules-wg0

@@ -1,3 +1,16 @@
+- name: system setup | rules | PERSONAL | Allow PERSONAL to HAProxy
+  tags: system,system-setup,rules,rules-personal
+  pfsensible.core.pfsense_rule:
+    action: pass
+    disabled: false
+    interface: PERSONAL
+    ipprotocol: inet
+    protocol: tcp/udp
+    source: NET:PERSONAL
+    destination: HAProxy
+    destination_port: 443
+    name: Allow PERSONAL to HAProxy
+
 - name: system setup | rules | PERSONAL | Deny PERSONAL to pfSenseAdmin
   tags: system,system-setup,rules,rules-personal
   pfsensible.core.pfsense_rule:
@@ -10,6 +23,7 @@
     destination: (self)
     destination_port: pfSenseAdmin
     name: Deny PERSONAL to pfSenseAdmin
+    after: Allow PERSONAL to HAProxy
 
 - name: system setup | rules | PERSONAL | Allow traffic inside PERSONAL
   tags: system,system-setup,rules,rules-personal
@@ -63,20 +77,6 @@
     name: Allow PERSONAL to Hellevi
     after: Allow PERSONAL to WG0
 
-- name: system setup | rules | PERSONAL | Allow PERSONAL to HAProxy
-  tags: system,system-setup,rules,rules-personal
-  pfsensible.core.pfsense_rule:
-    action: pass
-    disabled: false
-    interface: PERSONAL
-    ipprotocol: inet
-    protocol: tcp/udp
-    source: NET:PERSONAL
-    destination: HAProxy
-    destination_port: 443
-    name: Allow PERSONAL to HAProxy
-    after: Allow PERSONAL to Hellevi
-
 - name: system setup | rules | PERSONAL | Allow PERSONAL to NAS
   tags: system,system-setup,rules,rules-personal
   pfsensible.core.pfsense_rule:
@@ -89,7 +89,7 @@
     destination: m73server1
     destination_port: 22
     name: Allow PERSONAL to NAS
-    after: Allow PERSONAL to HAProxy
+    after: Allow PERSONAL to Hellevi
 
 - name: system setup | rules | PERSONAL | Allow PERSONAL to services
   tags: system,system-setup,rules,rules-personal
