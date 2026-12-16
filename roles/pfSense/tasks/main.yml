@@ -26,4 +26,5 @@
     - import_tasks: system_setup/rules-personal.yml
     - import_tasks: system_setup/rules-iot.yml
     - import_tasks: system_setup/nat.yml
+    - import_tasks: system_setup/vips.yml
     - import_tasks: system_setup/haproxy.yml

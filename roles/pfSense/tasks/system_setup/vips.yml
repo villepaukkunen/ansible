@@ -1,0 +1,7 @@
+- name: system setup | virtual ips | configure virtual IP for HAProxy
+  tags: system,system-setup,vips
+  pfsensible.core.pfsense_virtual_ip_alias:
+    interface: MGMT
+    address: 192.168.10.3/28
+    descr: HAProxy
+    state: present
