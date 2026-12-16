@@ -69,3 +69,16 @@
     ssl: true
     checkssl: false
     state: present
+
+- name: system setup | haproxy | configure haproxy frontend
+  tags: system,system-setup,haproxy
+  pfsensible.haproxy.pfsense_haproxy_frontend:
+    name: mandariini.uk
+    desc: ''
+    status: active
+    type: http
+    backend_serverpool: ''
+    httpclose: http-keep-alive
+    ssloffloadcert: mandariini.uk
+    ssloffloadacl_an: true
+    state: present
