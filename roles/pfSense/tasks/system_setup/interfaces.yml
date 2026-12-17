@@ -1,27 +1,27 @@
-#- name: system setup | interfaces | configure WAN interface
-#  tags: system,system-setup,interfaces
-#  pfsensible.core.pfsense_interface:
-#    descr: WAN
-#    interface: re0.4092
-#    enable: True
-#    ipv4_type: dhcp
-##    ipv6_type: none
-#    blockpriv: true
-#    blockbogons: true
+- name: system setup | interfaces | configure WAN interface
+  tags: system,system-setup,interfaces
+  pfsensible.core.pfsense_interface:
+    interface: re0.4092
+    enable: true
+    descr: WAN
+    ipv4_type: dhcp
+    ipv6_type: dhcp6
+    blockpriv: true
+    blockbogons: true
 
-#- name: system setup | interfaces | configure WAN2 interface
-#  tags: system,system-setup,interfaces
-#  pfsensible.core.pfsense_interface:
-#    descr: WAN2
-#    interface: re0.4093
-#    enable: True
-#    ipv4_type: static
-##    ipv6_type: none
-#    ipv4_address: 192.168.110.15
-#    ipv4_prefixlen: 24
-#    ipv4_gateway: WAN2GW
-#    blockpriv: false
-#    blockbogons: false
+- name: system setup | interfaces | configure WAN2 interface
+  tags: system,system-setup,interfaces
+  pfsensible.core.pfsense_interface:
+    interface: re0.4093
+    enable: true
+    descr: WAN2
+    ipv4_type: static
+    ipv6_type: dhcp6
+    ipv4_address: 192.168.110.15
+    ipv4_prefixlen: 24
+    ipv4_gateway: WAN2GW
+    blockpriv: false
+    blockbogons: false
 
 - name: system setup | interfaces | configure MGMT interface
   tags: system,system-setup,interfaces
