@@ -2,7 +2,7 @@
 
 # options
 ANSIBLEUSER="ansible"
-COLLECTIONS="pfsensible.core pfsensible.haproxy"
+COLLECTIONS="pfsensible.core pfsensible.haproxy pfsensible.wireguard"
 BRANCH="{{ branch | default('main') }}"
 LOGFILE="/var/log/ansible.log"
 REPO="https://github.com/villepaukkunen/ansible.git"
@@ -16,7 +16,7 @@ then
         | tee -a $LOGFILE
     exit 1
 else
-    $PRECMD sudo -iH -u $ANSIBLEUSER ansible-galaxy collection install $COLLECTIONS
+    $PRECMD sudo -iH -u $ANSIBLEUSER ansible-galaxy collection install --upgrade $COLLECTIONS
     if [ ! $1 == "" ]
     then
         $PRECMD sudo -iH -u $ANSIBLEUSER ansible-pull --vault-password-file=$VAULT_KEY \
