@@ -1,0 +1,105 @@
+- name: system setup | wireguard | configure general wireguard settings
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_settings:
+    enable: true
+    keep_conf: true
+    resolve_interval: 300
+    interface_group: all
+    hide_secrets: true
+    hide_peers: false
+
+- name: system setup | wireguard | configure WG0 tunnel
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_tunnel:
+    enabled: true
+    name: tun_wg0
+    descr: WG0
+    listenport: "{{ wg0_listenport }}"
+    privatekey: "{{ wg0_private_key }}"
+    state: present
+
+- name: system setup | wireguard | configure WG0 peer Ville-T470s
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_peer:
+    enabled: true
+    tun: tun_wg0
+    descr: Ville-T470s
+    endpoint: ''
+    persistentkeepalive: 25
+    publickey: "{{ wg0_ville_t470s_public_key }}"
+    presharedkey: "{{ wg0_ville_t470s_pre_shared_key }}"
+    allowedips:
+      - address: 10.34.0.102/32
+    state: present
+
+- name: system setup | wireguard | configure WG0 peer Ville-S10
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_peer:
+    enabled: true
+    tun: tun_wg0
+    descr: Ville-S10
+    endpoint: ''
+    persistentkeepalive: 25
+    publickey: "{{ wg0_ville_s10_public_key }}"
+    presharedkey: "{{ wg0_ville_s10_pre_shared_key }}"
+    allowedips:
+      - address: 10.34.0.103/32
+    state: present
+
+- name: system setup | wireguard | configure WG0 peer Sari-X13
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_peer:
+    enabled: true
+    tun: tun_wg0
+    descr: Sari-X13
+    endpoint: ''
+    persistentkeepalive: 25
+    publickey: "{{ wg0_sari_x13_public_key }}"
+    presharedkey: "{{ wg0_sari_x13_pre_shared_key }}"
+    allowedips:
+      - address: 10.34.0.104/32
+    state: present
+
+- name: system setup | wireguard | configure WG0 peer Sari-A52s
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_peer:
+    enabled: true
+    tun: tun_wg0
+    descr: Sari-A52s
+    endpoint: ''
+    persistentkeepalive: 25
+    publickey: "{{ wg0_sari_a52s_public_key }}"
+    presharedkey: "{{ wg0_sari_a52s_pre_shared_key }}"
+    allowedips:
+      - address: 10.34.0.105/32
+    state: present
+
+- name: system setup | wireguard | configure WG0 peer Hellevi-P15s
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_peer:
+    enabled: true
+    tun: tun_wg0
+    descr: Hellevi-P15s
+    endpoint: ''
+    persistentkeepalive: 25
+    publickey: "{{ wg0_hellevi_p15s_public_key }}"
+    presharedkey: "{{ wg0_hellevi_p15s_pre_shared_key }}"
+    allowedips:
+      - address: 10.34.0.106/32
+    state: present
+
+- name: system setup | wireguard | configure WG0 peer m600-server-1
+  tags: system,system-setup,wireguard
+  pfsensible.wireguard.pfsense_wireguard_peer:
+    enabled: true
+    tun: tun_wg0
+    descr: m600-server-1
+    endpoint: "{{ wg0_m600_server_1_endpoint }}"
+    port: "{{ wg0_m600_server_1_port }}"
+    persistentkeepalive: 25
+    publickey: "{{ wg0_m600_server_1_public_key }}"
+    presharedkey: "{{ wg0_m600_server_1_pre_shared_key }}"
+    allowedips:
+      - address: 10.34.0.109/32
+      - address: 192.168.20.0/24
+    state: present

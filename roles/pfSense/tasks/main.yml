@@ -1,6 +1,8 @@
 # Load variables
 - include_vars: 'mac-addresses.yml'
   tags: always
+- include_vars: 'wireguard.yml'
+  tags: always
 
 - block:
     # install software
@@ -10,6 +12,7 @@
     - import_tasks: system_setup/setup.yml
     - import_tasks: system_setup/laggs.yml
     - import_tasks: system_setup/vlans.yml
+    - import_tasks: system_setup/wireguard.yml
     - import_tasks: system_setup/interfaces.yml
     - import_tasks: system_setup/gateways.yml
     - import_tasks: system_setup/gateway-groups.yml
