@@ -1,4 +1,6 @@
 # Load variables
+- include_vars: 'email-settings.yml'
+  tags: always
 - include_vars: 'mac-addresses.yml'
   tags: always
 - include_vars: 'wireguard.yml'
@@ -10,6 +12,7 @@
 
     ## system setup
     - import_tasks: system_setup/setup.yml
+    - import_tasks: system_setup/notifications.yml
     - import_tasks: system_setup/laggs.yml
     - import_tasks: system_setup/vlans.yml
     - import_tasks: system_setup/wireguard.yml

@@ -1,0 +1,20 @@
+- name: system setup | notifications | configure cert expiration notifications
+  tags: system,system-setup,notifications
+  pfsensible.core.pfsense_notification_certexpire:
+    enable: true
+    ignore_revoked: false
+    expiredays: 27
+
+- name: system setup | notifications | configure notification e-mails
+  tags: system,system-setup,notifications
+  pfsensible.core.pfsense_notification_smtp:
+    disable: false
+    ipaddress: "{{ smtp_server }}"
+    port: "{{ smtp_port }}"
+    ssl: false
+    sslvalidate: true
+#    fromaddress: "{{ email_from_address }}"
+    notifyemailaddress: "{{ email_to_address }}"
+    username: "{{ smtp_username }}"
+    password: "{{ smtp_password }}"
+    authmech: PLAIN
