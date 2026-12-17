@@ -6,6 +6,14 @@
     macaddr: "{{ hpe_switch_1 }}"
     ipaddr: 192.168.10.2
 
+- name: system setup | dhcp | create static mapping for zyxel-ap-1
+  tags: system,system-setup,dhcp
+  pfsensible.core.pfsense_dhcp_static:
+    netif: MGMT
+    hostname: zyxel-ap-1
+    macaddr: "{{ zyxel_ap_1 }}"
+    ipaddr: 192.168.10.4
+
 - name: system setup | dhcp | create static mapping for m73-server-1
   tags: system,system-setup,dhcp
   pfsensible.core.pfsense_dhcp_static:
