@@ -77,3 +77,14 @@
     ipv6_type: none
     ipv4_address: 192.168.10.129
     ipv4_prefixlen: 28
+
+- name: system setup | interfaces | configure WG0 interface
+  tags: system,system-setup,interfaces
+  pfsensible.core.pfsense_interface:
+    descr: WG0
+    interface: tun_wg0
+    enable: True
+    ipv4_type: static
+    ipv6_type: none
+    ipv4_address: 10.34.0.1
+    ipv4_prefixlen: 24
