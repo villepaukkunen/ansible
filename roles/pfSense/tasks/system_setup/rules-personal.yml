@@ -1,16 +1,3 @@
-- name: system setup | rules | PERSONAL | Deny PERSONAL to pfSenseAdmin
-  tags: system,system-setup,rules,rules-personal
-  pfsensible.core.pfsense_rule:
-    action: block
-    disabled: false
-    interface: PERSONAL
-    ipprotocol: inet46
-    protocol: tcp/udp
-    source: NET:PERSONAL
-    destination: (self)
-    destination_port: pfSenseAdmin
-    name: Deny PERSONAL to pfSenseAdmin
-
 - name: system setup | rules | PERSONAL | Allow PERSONAL to HAProxy
   tags: system,system-setup,rules,rules-personal
   pfsensible.core.pfsense_rule:
@@ -23,7 +10,20 @@
     destination: HAProxy
     destination_port: 443
     name: Allow PERSONAL to HAProxy
-    after: Deny PERSONAL to pfSenseAdmin
+
+- name: system setup | rules | PERSONAL | Deny PERSONAL to pfSenseAdmin
+  tags: system,system-setup,rules,rules-personal
+  pfsensible.core.pfsense_rule:
+    action: block
+    disabled: false
+    interface: PERSONAL
+    ipprotocol: inet46
+    protocol: tcp/udp
+    source: NET:PERSONAL
+    destination: (self)
+    destination_port: pfSenseAdmin
+    name: Deny PERSONAL to pfSenseAdmin
+    after: Allow PERSONAL to HAProxy
 
 - name: system setup | rules | PERSONAL | Allow PERSONAL to NAS
   tags: system,system-setup,rules,rules-personal
@@ -37,7 +37,7 @@
     destination: m73server1
     destination_port: 22
     name: Allow PERSONAL to NAS
-    after: Allow PERSONAL to HAProxy
+    after: Deny PERSONAL to pfSenseAdmin
 
 - name: system setup | rules | PERSONAL | Allow PERSONAL to services
   tags: system,system-setup,rules,rules-personal
