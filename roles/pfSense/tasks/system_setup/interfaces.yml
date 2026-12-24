@@ -6,6 +6,7 @@
     descr: WAN
     ipv4_type: dhcp
     ipv6_type: dhcp6
+    dhcp6_prefix_delegation_size: 56
     blockpriv: true
     blockbogons: true
 
@@ -16,7 +17,7 @@
     enable: true
     descr: WAN2
     ipv4_type: static
-    ipv6_type: dhcp6
+    ipv6_type: none
     ipv4_address: 192.168.110.15
     ipv4_prefixlen: 24
     ipv4_gateway: WAN2GW
@@ -30,9 +31,11 @@
     interface: lagg0.2
     enable: True
     ipv4_type: static
-    ipv6_type: none
+    ipv6_type: track_interface
     ipv4_address: 192.168.10.1
     ipv4_prefixlen: 28
+    ipv6_interface: WAN
+    ipv6_prefix_id: 0
 
 - name: system setup | interfaces | configure NAS interface
   tags: system,system-setup,interfaces
@@ -63,9 +66,11 @@
     interface: lagg0.5
     enable: True
     ipv4_type: static
-    ipv6_type: none
+    ipv6_type: track_interface
     ipv4_address: 192.168.10.65
     ipv4_prefixlen: 26
+    ipv6_interface: WAN
+    ipv6_prefix_id: 4
 
 - name: system setup | interfaces | configure IOT interface
   tags: system,system-setup,interfaces
