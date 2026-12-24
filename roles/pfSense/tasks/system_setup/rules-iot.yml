@@ -37,16 +37,3 @@
     destination: "!PrivateNetworks"
     name: Allow IOT to non private networks
     after: Allow IOT to services
-
-- name: system setup | rules | IOT | Allow IOT IPv6 to non private networks
-  tags: system,system-setup,rules,rules-iot
-  pfsensible.core.pfsense_rule:
-    action: pass
-    disabled: false
-    interface: IOT
-    ipprotocol: inet6
-    protocol: any
-    source: NET:IOT
-    destination: "!PrivateNetworks6"
-    name: Allow IOT IPv6 to non private networks
-    after: Allow IOT to non private networks

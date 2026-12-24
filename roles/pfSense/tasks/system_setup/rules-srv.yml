@@ -90,16 +90,3 @@
     destination: "!PrivateNetworks"
     name: Allow SRV to non private networks
     after: Allow netboot.xyz to PERSONAL
-
-- name: system setup | rules | SRV | Allow SRV IPv6 to non private networks
-  tags: system,system-setup,rules,rules-srv
-  pfsensible.core.pfsense_rule:
-    action: pass
-    disabled: false
-    interface: SRV
-    ipprotocol: inet6
-    protocol: any
-    source: NET:SRV
-    destination: "!PrivateNetworks6"
-    name: Allow SRV IPv6 to non private networks
-    after: Allow SRV to non private networks

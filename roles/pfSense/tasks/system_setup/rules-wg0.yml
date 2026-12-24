@@ -157,16 +157,3 @@
     destination: "!PrivateNetworks"
     name: Allow WG0 to non private networks
     after: Allow WG0 to SuperTuxKart
-
-- name: system setup | rules | WG0 | Allow WG0 IPv6 to non private networks
-  tags: system,system-setup,rules,rules-wg0
-  pfsensible.core.pfsense_rule:
-    action: pass
-    disabled: false
-    interface: WG0
-    ipprotocol: inet6
-    protocol: any
-    source: NET:WG0
-    destination: "!PrivateNetworks6"
-    name: Allow WG0 IPv6 to non private networks
-    after: Allow WG0 to non private networks

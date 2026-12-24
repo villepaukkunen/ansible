@@ -76,16 +76,3 @@
     destination: "!PrivateNetworks"
     name: Allow NAS to non private networks
     after: Allow NAS to SamsungTV
-
-- name: system setup | rules | NAS | Allow NAS IPv6 to non private networks
-  tags: system,system-setup,rules,rules-nas
-  pfsensible.core.pfsense_rule:
-    action: pass
-    disabled: false
-    interface: NAS
-    ipprotocol: inet6
-    protocol: any
-    source: NET:NAS
-    destination: "!PrivateNetworks6"
-    name: Allow NAS IPv6 to non private networks
-    after: Allow NAS to non private networks
