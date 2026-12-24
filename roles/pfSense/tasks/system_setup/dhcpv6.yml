@@ -1,0 +1,17 @@
+- name: system setup | dhcpv6 | configure DHCPv6 server on MGMT interface
+  tags: system,system-setup,dhcpv6
+  pfsensible.core.pfsense_dhcpv6_server:
+    interface: MGMT
+    enable: true
+    range_from: ::1000
+    range_to: ::2000
+    prefixrange_length: 48
+
+- name: system setup | dhcpv6 | configure DHCPv6 server on PERSONAL interface
+  tags: system,system-setup,dhcpv6
+  pfsensible.core.pfsense_dhcpv6_server:
+    interface: PERSONAL
+    enable: true
+    range_from: ::1000
+    range_to: ::2000
+    prefixrange_length: 48
